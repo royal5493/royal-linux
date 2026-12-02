@@ -25,11 +25,11 @@ if ! mountpoint -q "${LFS}"; then
 fi
 
 echo "=== [1/3] Setting root ownership on ${LFS} (Chapter 7.2) ==="
-chown --from lfs -R root:root "${LFS}"/{usr,var,etc,tools} 2>/dev/null || \
-  chown -R root:root "${LFS}"/{usr,var,etc,tools}
-case "$(uname -m)" in
-  x86_64) chown --from lfs -R root:root "${LFS}/lib64" 2>/dev/null || chown -R root:root "${LFS}/lib64" ;;
-esac
+for d in usr var etc tools lib64; do
+  if [[ -d "${LFS}/${d}" ]]; then
+    chown --from lfs -R root:root "${LFS}/${d}" 2>/dev/null || true
+  fi
+done
 
 echo "=== [2/3] Mounting Virtual Kernel File Systems (Chapter 7.3) ==="
 mkdir -pv "${LFS}"/{dev,proc,sys,run}

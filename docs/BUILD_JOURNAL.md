@@ -63,14 +63,16 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 ---
 
 ### Phase 4: Final System Build (Chapter 8)
-- **Date:** YYYY-MM-DD
+- **Date:** 2026-12-02
 - **VMware Snapshot Taken:** `04-after-ch8-final-system`
-- **Critical Test Suite Results:**
-  - Glibc:
-  - Binutils:
-  - GCC:
+- **All 80 / 80 Packages Built Cleanly (Zero Errors, ~51m 30s Total, `MAKEFLAGS="-j8"`):**
+  - **Part 1 (30 pkgs — Core Base & Final Toolchain, ~21m 12s):** `Glibc-2.44` (156s), `Binutils-2.47` (82s), `GMP/MPFR/MPC` (48s), `Shadow-4.20.2` (14s), **Final `GCC-16.2.0`** (671s / 12.66 SBU)
+  - **Part 2 (29 pkgs — Core Libraries & Utilities, ~19m 06s):** `Gettext-1.0` (248s), `Perl-5.44.0` (87s), `OpenSSL-4.0.1` (108s), `SQLite-3.53.4` (50s), `Python-3.14.7` (257s w/ PGO), `Coreutils-9.11` (85s)
+  - **Part 3 (21 pkgs — System, Boot & Cleanup, ~11m 12s):** `Groff-1.24.1` (78s), **`GRUB-2.14`** BIOS+UEFI (95s), `Vim-9.2.1025` (32s), **`Systemd-261.2`** (82s), `D-Bus-1.16.2` (8s), `Util-linux-2.42.2` (37s), `E2fsprogs-1.47.4` (23s)
+- **Final Native GCC Sanity Check:** `[x] Passed` → `[Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]`, `/usr/lib/libc.so.6`, `/usr/include`
 - **Notes / Issues Solved:**
-  - ...
+  - Updated `scripts/04-enter-chroot.sh` to skip `/mnt/lfs/tools` cleanly once retired after Chapter 7.
+  - Applied LFS 13.1 C23/GCC-16 fixes (`gmp` configure sed, `libxcrypt` const sed, `Python-3.14.7-openssl_4-1.patch`, `grub` `--image-base` configure sed).
 
 ---
 

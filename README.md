@@ -68,7 +68,7 @@ linux-from-scratch/
 - [x] **Phase 4 (Ch. 5):** Build Cross-Toolchain (Binutils-2.47, GCC-16.2.0 Pass 1, Linux-7.1.8 Headers, Glibc-2.44, Libstdc++ — 1 SBU = 53s, sanity check passed!)
 - [x] **Phase 5 (Ch. 6):** Cross-compile 17 temporary tools (M4-1.4.21 through GCC-16.2.0 Pass 2 — 17m 13s, snapshot `02-after-ch5-ch6-temp-tools`)
 - [x] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh`, build 8 native temporary tools (8m 55s), retire `/tools`, snapshot `03-after-ch7-chroot-tools`
-- [ ] **Phase 7 (Ch. 8):** Build ~80 final system packages & take VMware snapshot
+- [x] **Phase 7 (Ch. 8):** Build all 80 final system packages (Parts 1–3: Glibc-2.44, GCC-16.2.0, OpenSSL-4.0.1, Python-3.14.7, GRUB-2.14, Systemd-261.2 — ~51m total, snapshot `04-after-ch8-final-system`)
 - [ ] **Phase 8 (Ch. 9):** Configure networking, `systemd`, `/etc/fstab`, and custom `/etc/os-release`
 - [ ] **Phase 9 (Ch. 10–11):** Compile the Linux kernel, install GRUB, and boot standalone in VMware!
 
