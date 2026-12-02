@@ -1,0 +1,14 @@
+# ==============================================================================
+# Custom Linux From Scratch Identity (/etc/os-release)
+# ==============================================================================
+# LFS Book Reference: Chapter 11.1 (The End)
+# Copy this to /etc/os-release inside your chroot and customize NAME / PRETTY_NAME!
+# ==============================================================================
+
+NAME="Linux From Scratch"
+VERSION="13.1-systemd"
+ID=lfs
+PRETTY_NAME="Linux From Scratch 13.1-systemd (Custom Build)"
+VERSION_CODENAME="royal-lfs"
+HOME_URL="https://github.com/royal5493/linux-from-scratch"
+RELEASE_TYPE="stable"

@@ -1,0 +1,23 @@
+# ==============================================================================
+# GRUB Bootloader Configuration (/boot/grub/grub.cfg)
+# ==============================================================================
+# LFS Book Reference: Chapter 10.4 (Using GRUB to Set Up the Boot Process)
+#
+# IMPORTANT:
+#   1. Replace `<KERNEL-VERSION>` with your compiled kernel version (e.g. 6.x.y)
+#      found in /boot/vmlinuz-*-lfs-13.1-systemd
+#   2. (hd0,2) means first disk (hd0), second partition (2 -> /dev/sda2)
+#      when booting LFS-System.vmdk standalone in VMware.
+# ==============================================================================
+
+set default=0
+set timeout=5
+
+insmod part_msdos
+insmod ext2
+
+set root=(hd0,2)
+
+menuentry "GNU/Linux, Linux <KERNEL-VERSION>-lfs-13.1-systemd" {
+    linux /boot/vmlinuz-<KERNEL-VERSION>-lfs-13.1-systemd root=/dev/sda2 ro
+}

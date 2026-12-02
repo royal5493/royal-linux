@@ -1,0 +1,18 @@
+# ==============================================================================
+# Filesystem Mount Table (/etc/fstab)
+# ==============================================================================
+# LFS Book Reference: Chapter 10.2 (Creating the /etc/fstab File)
+#
+# IMPORTANT FOR VMWARE TWO-DISK BUILDS:
+#   - While building inside Debian, your LFS disk is /dev/sdb.
+#   - When you detach LFS-System.vmdk and boot it in its OWN standalone VM,
+#     it becomes /dev/sda (first disk)!
+#   - Using PARTUUID= or UUID= (from `blkid /dev/sdb2`) works in BOTH cases!
+# ==============================================================================
+
+# <file system>   <mount-point>  <type>  <options>  <dump>  <fsck order>
+/dev/sda2         /              ext4    defaults   1       1
+/dev/sda1         swap           swap    pri=1      0       0
+
+# Tip: Replace /dev/sda2 and /dev/sda1 with `UUID=<your-uuid>` from `blkid`
+# so your system boots reliably regardless of SATA/SCSI drive ordering!

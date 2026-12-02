@@ -1,0 +1,31 @@
+# LFS upstream source tarballs and patches (downloaded via scripts/02-fetch-sources.sh)
+sources/
+*.tar.gz
+*.tar.xz
+*.tar.bz2
+*.tar.zst
+*.tgz
+*.patch
+
+# Build outputs, logs, and temporary staging directories
+build/
+logs/
+*.log
+*.tmp
+
+# Disk images & VMware virtual machine files
+*.iso
+*.img
+*.vmdk
+*.vmem
+*.vmx
+*.vmsd
+*.vmsn
+*.nvram
+*.lck/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
