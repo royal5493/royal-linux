@@ -50,12 +50,15 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 
 ### Phase 3: Temporary Tools & Chroot (Chapters 6–7)
 - **Date:** 2026-12-02
-- **VMware Snapshot Taken:** `02-after-ch5-ch6-temp-tools` *(after Ch. 6)*
+- **VMware Snapshot Taken:** `02-after-ch5-ch6-temp-tools` *(after Ch. 6)*, `03-after-ch7-chroot-tools` *(after Ch. 7)*
 - **Chapter 6 Build Total (17 packages):** **17m 13s** (1033s, `MAKEFLAGS="-j8"`)
   - Key timings: `Ncurses-6.6` (57s), `Bash-5.3` (28s), `Coreutils-9.11` (52s), `Binutils-2.47 Pass 2` (60s), `GCC-16.2.0 Pass 2` (604s / 11.40 SBU)
+- **Chapter 7 Build Total (8 packages inside chroot):** **8m 55s** (535s, `MAKEFLAGS="-j8"`)
+  - Timings: `Gettext-1.0` (227s), `Bison-3.8.2` (31s), `Perl-5.44.0` (90s), `Zlib-1.3.2` (2s), `Mpdecimal-4.0.1` (6s), `Python-3.14.7` (89s), `Texinfo-7.3` (48s), `Util-linux-2.42.2` (42s)
 - **Notes / What I Learned:**
   - All 17 temporary userspace tools are cross-compiled into `/mnt/lfs/usr` using `x86_64-lfs-linux-gnu-gcc`, making `/mnt/lfs` a self-contained minimal Linux environment ready for `chroot`.
   - GCC-16.2.0 Pass 2 uses `target_configargs=gcc_cv_target_thread_file=posix` and `CXX_FOR_TARGET` so the temporary native compiler inside chroot builds cleanly.
+  - Inside `chroot`, we created the Linux FHS directory hierarchy, `/etc/passwd`, `/etc/group`, and compiled 8 native tools — then deleted `/tools`, making LFS 100% self-hosted.
 
 ---
 

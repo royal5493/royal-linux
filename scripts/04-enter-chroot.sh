@@ -61,14 +61,25 @@ elif ! mountpoint -q "${LFS}/dev/shm"; then
 fi
 
 echo "=== [3/3] Entering LFS chroot environment (Chapter 7.4) ==="
-echo "[INFO] Inside chroot, '/' IS your new LFS system. Type 'exit' to leave."
-echo ""
-
-chroot "${LFS}" /usr/bin/env -i \
-  HOME=/root \
-  TERM="${TERM:-xterm-256color}" \
-  PS1='(lfs chroot) \u:\w\$ ' \
-  PATH=/usr/bin:/usr/sbin \
-  MAKEFLAGS="-j$(nproc)" \
-  TESTSUITEFLAGS="-j$(nproc)" \
-  /bin/bash --login
+if [[ $# -gt 0 ]]; then
+  echo "[INFO] Running command inside chroot: $*"
+  chroot "${LFS}" /usr/bin/env -i \
+    HOME=/root \
+    TERM="${TERM:-xterm-256color}" \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/usr/bin:/usr/sbin \
+    MAKEFLAGS="-j$(nproc)" \
+    TESTSUITEFLAGS="-j$(nproc)" \
+    /bin/bash --login -c "$*"
+else
+  echo "[INFO] Inside chroot, '/' IS your new LFS system. Type 'exit' to leave."
+  echo ""
+  chroot "${LFS}" /usr/bin/env -i \
+    HOME=/root \
+    TERM="${TERM:-xterm-256color}" \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/usr/bin:/usr/sbin \
+    MAKEFLAGS="-j$(nproc)" \
+    TESTSUITEFLAGS="-j$(nproc)" \
+    /bin/bash --login
+fi

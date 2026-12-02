@@ -67,7 +67,7 @@ linux-from-scratch/
 - [x] **Phase 3 (Ch. 4):** Create `lfs` user, isolated build environment (`LFS_TGT=x86_64-lfs-linux-gnu`), and VMware snapshot `01-clean-host-ready`
 - [x] **Phase 4 (Ch. 5):** Build Cross-Toolchain (Binutils-2.47, GCC-16.2.0 Pass 1, Linux-7.1.8 Headers, Glibc-2.44, Libstdc++ — 1 SBU = 53s, sanity check passed!)
 - [x] **Phase 5 (Ch. 6):** Cross-compile 17 temporary tools (M4-1.4.21 through GCC-16.2.0 Pass 2 — 17m 13s, snapshot `02-after-ch5-ch6-temp-tools`)
-- [ ] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh` & build additional temporary tools
+- [x] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh`, build 8 native temporary tools (8m 55s), retire `/tools`, snapshot `03-after-ch7-chroot-tools`
 - [ ] **Phase 7 (Ch. 8):** Build ~80 final system packages & take VMware snapshot
 - [ ] **Phase 8 (Ch. 9):** Configure networking, `systemd`, `/etc/fstab`, and custom `/etc/os-release`
 - [ ] **Phase 9 (Ch. 10–11):** Compile the Linux kernel, install GRUB, and boot standalone in VMware!
