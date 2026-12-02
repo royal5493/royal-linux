@@ -65,7 +65,7 @@ linux-from-scratch/
 - [x] **Phase 1 (Ch. 2):** Run `scripts/00-host-prep.sh` & verify all host toolchain versions pass (GCC 14.2.0, Binutils 2.44, Kernel 6.12.118)
 - [x] **Phase 2 (Ch. 2–3):** Partition `/dev/sdb`, mount `$LFS`, fetch & verify all 94 source tarballs (MD5 OK)
 - [x] **Phase 3 (Ch. 4):** Create `lfs` user, isolated build environment (`LFS_TGT=x86_64-lfs-linux-gnu`), and VMware snapshot `01-clean-host-ready`
-- [ ] **Phase 4 (Ch. 5):** Build Cross-Toolchain (Binutils, GCC Pass 1, Linux API Headers, Glibc, Libstdc++)
+- [x] **Phase 4 (Ch. 5):** Build Cross-Toolchain (Binutils-2.47, GCC-16.2.0 Pass 1, Linux-7.1.8 Headers, Glibc-2.44, Libstdc++ — 1 SBU = 53s, sanity check passed!)
 - [ ] **Phase 5 (Ch. 6):** Cross-compile temporary tools (M4, Ncurses, Bash, Coreutils, Make, GCC Pass 2, etc.)
 - [ ] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh` & build additional temporary tools
 - [ ] **Phase 7 (Ch. 8):** Build ~80 final system packages & take VMware snapshot

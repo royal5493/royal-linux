@@ -10,7 +10,7 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 - **Hypervisor:** VMware Workstation Pro
 - **Build VM:** Debian amd64 (8 vCPUs, 8 GB RAM, 30 GB Host + 50 GB LFS Disk)
 - **LFS Book Version:** 13.1-systemd
-- **1 SBU Measured Time:** `___ seconds` *(record after Binutils Pass 1)*
+- **1 SBU Measured Time:** `53 seconds` *(Binutils-2.47 Pass 1 with `MAKEFLAGS="-j8"`)*
 
 ---
 
@@ -33,12 +33,18 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 ---
 
 ### Phase 2: Cross-Toolchain (Chapter 5)
-- **Date:** YYYY-MM-DD
-- **Binutils Pass 1 Time (1 SBU):** `___`
-- **GCC Pass 1 Time:** `___`
-- **Glibc Sanity Check (`readelf -l a.out | grep ld-linux`):** `[ ] Passed`
+- **Date:** 2026-12-02
+- **Total Wall Time:** 10m 48s (648s across 5 packages, `MAKEFLAGS="-j8"`)
+- **Timings:**
+  - `5.2 Binutils-2.47 (Pass 1)`: **53s** (1.00 SBU baseline)
+  - `5.3 GCC-16.2.0 (Pass 1)`: **388s** (7.32 SBU)
+  - `5.4 Linux-7.1.8 API Headers`: **14s** (0.26 SBU)
+  - `5.5 Glibc-2.44`: **139s** (2.62 SBU)
+  - `5.6 Libstdc++ (GCC-16.2.0)`: **54s** (1.02 SBU)
+- **Glibc Sanity Check (`x86_64-lfs-linux-gnu-readelf -l a.out | grep ': /lib'`):** `[x] Passed` → `[Requesting program interpreter: /lib64/ld-linux-x86-64.so.2]`
 - **Notes / What I Learned:**
-  - ...
+  - GCC Pass 1 is compiled with `--target=x86_64-lfs-linux-gnu` and `--with-sysroot=/mnt/lfs` so all newly compiled libraries and headers stay isolated from the host Debian 13 OS.
+  - Glibc-2.44 linked cleanly against `/mnt/lfs/usr/lib/libc.so.6` and `/mnt/lfs/usr/include` with zero host leakage.
 
 ---
 
