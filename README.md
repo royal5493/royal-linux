@@ -3,7 +3,31 @@
 **Royal Linux** is a custom, from-source 64-bit Linux operating system built end-to-end following **Linux From Scratch (LFS 13.1-systemd)** inside **VMware Workstation Pro** — from bare cross-toolchain (`Binutils-2.47`, `GCC-16.2.0`, `Glibc-2.44`) through **110 compiled packages** (`Systemd-261.2`, `OpenSSL-4.0.1`, `Python-3.14.7`, `GRUB-2.14`) to a custom-configured **Linux Kernel 7.1.8** booting completely standalone.
 
 > **Official Reference Book:** [Linux From Scratch 13.1-systemd](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/)  
-> **Deep-Dive Build Story:** [Complete End-to-End Walkthrough (Phases 0–10)](docs/03-complete-build-walkthrough.md)
+> **Deep-Dive Build Story:** [Complete End-to-End Walkthrough (Phases 0–10)](docs/03-complete-build-walkthrough.md)  
+> **Ready-to-Boot Downloads:** [GitHub Release v1.0.0](https://github.com/royal5493/royal-linux/releases/tag/v1.0.0)
+
+---
+
+## Download & Try Royal Linux (No Compiling Needed!)
+
+Want to boot **Royal Linux 13.1-systemd** right now without building 110 packages from source? Grab the pre-built binary release from **[Releases → v1.0.0](https://github.com/royal5493/royal-linux/releases/tag/v1.0.0)**:
+
+| Release Asset | Size | Best For |
+| :--- | :---: | :--- |
+| **`Royal-Linux-13.1-VMware.zip`** | ~1.22 GB | **VMware Workstation Pro / Player**, VirtualBox, or QEMU — unzip and open `Royal-Linux.vmx`! |
+| **`royal-linux-13.1-rootfs-x86_64.tar.xz`** | ~718 MB | Complete OS root filesystem + kernel (`vmlinuz-7.1.8-royal-linux`) for chroot, Docker, or bare metal |
+| **`SHA256SUMS.txt`** | <1 KB | Cryptographic SHA-256 checksums for verifying downloads |
+
+### Quick Boot in VMware Workstation Pro / Player
+1. Download and unzip **`Royal-Linux-13.1-VMware.zip`**.
+2. Open **VMware Workstation Pro** (or Player) → **File → Open...** → select **`Royal-Linux.vmx`**.
+3. Click **Power on this virtual machine** *(if prompted "Did you move or copy this VM?", choose **"I Copied It"**)*.
+4. Log in with **`root`** / **`lfs`** (change anytime with `passwd`).
+
+### Boot with QEMU (Linux / Windows / macOS)
+```bash
+qemu-system-x86_64 -m 2048 -smp 4 -hda Royal-Linux-13.1-VMware/Royal-Linux.vmdk
+```
 
 ---
 
