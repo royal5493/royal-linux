@@ -49,10 +49,13 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 ---
 
 ### Phase 3: Temporary Tools & Chroot (Chapters 6–7)
-- **Date:** YYYY-MM-DD
-- **VMware Snapshot Taken:** `02-after-ch5-ch6-temp-tools`, `03-after-ch7-chroot-tools`
-- **Notes / Issues Solved:**
-  - ...
+- **Date:** 2026-12-02
+- **VMware Snapshot Taken:** `02-after-ch5-ch6-temp-tools` *(after Ch. 6)*
+- **Chapter 6 Build Total (17 packages):** **17m 13s** (1033s, `MAKEFLAGS="-j8"`)
+  - Key timings: `Ncurses-6.6` (57s), `Bash-5.3` (28s), `Coreutils-9.11` (52s), `Binutils-2.47 Pass 2` (60s), `GCC-16.2.0 Pass 2` (604s / 11.40 SBU)
+- **Notes / What I Learned:**
+  - All 17 temporary userspace tools are cross-compiled into `/mnt/lfs/usr` using `x86_64-lfs-linux-gnu-gcc`, making `/mnt/lfs` a self-contained minimal Linux environment ready for `chroot`.
+  - GCC-16.2.0 Pass 2 uses `target_configargs=gcc_cv_target_thread_file=posix` and `CXX_FOR_TARGET` so the temporary native compiler inside chroot builds cleanly.
 
 ---
 
