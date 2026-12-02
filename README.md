@@ -6,6 +6,14 @@
 
 ---
 
+## Standalone Boot Proof (VMware Workstation Pro)
+
+![Royal Linux 13.1-systemd booting Linux 7.1.8 standalone in VMware Workstation Pro](docs/assets/royal-linux-boot.png)
+
+*Clean first-try standalone boot of **Royal Linux 13.1-systemd** (`Linux 7.1.8 x86_64`) with zero failed `systemd` units, UUID swap & ext4 root, and `e1000` 1000 Mbps Ethernet online.*
+
+---
+
 ## Architecture Overview
 
 Building Linux from scratch happens in **five isolated stages** so the final OS has zero runtime dependencies on the host Linux distribution:
