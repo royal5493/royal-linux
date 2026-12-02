@@ -1,0 +1,5 @@
+# Begin /etc/fstab — Royal Linux 13.1-systemd
+# <file system>                                <mount-point>  <type>  <options>  <dump>  <fsck>
+UUID=80be5b48-ab1b-447a-9479-921b70b7de48                              /              ext4    defaults   1       1
+UUID=c88b2a89-99b1-4ad9-b113-0680b310efdb                              swap           swap    pri=1      0       0
+# End /etc/fstab

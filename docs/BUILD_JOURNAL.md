@@ -77,16 +77,16 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 ---
 
 ### Phase 5: System Configuration, Kernel & Bootloader (Chapters 9–11)
-- **Date:** YYYY-MM-DD
-- **Kernel Version Compiled:** `6.x.y`
-- **Key Kernel Drivers Enabled for VMware:**
-  - Fusion MPT / LSI Logic SCSI (`CONFIG_FUSION`, `CONFIG_FUSION_SPI`, `CONFIG_SCSI_LOWLEVEL`)
-  - SATA AHCI (`CONFIG_ATA`, `CONFIG_SATA_AHCI`)
-  - VMware Paravirtual SCSI (`CONFIG_VMWARE_PVSCSI`) & VMXNET3 / E1000 (`CONFIG_E1000`, `CONFIG_VMXNET3`)
-  - Ext4 filesystem (`CONFIG_EXT4_FS=y`) — **built-in (`*`), NOT module (`M`)!**
-  - Devtmpfs (`CONFIG_DEVTMPFS=y`, `CONFIG_DEVTMPFS_MOUNT=y`)
-- **First Standalone Boot Date:** YYYY-MM-DD
-- **Screenshot / `uname -a` Output:**
-  ```text
-  # Paste uname -a and cat /etc/os-release from your booted LFS VM here!
-  ```
+- **Date:** 2026-12-02
+- **Distro Name / Hostname:** **Royal Linux** (`royal-linux`)
+- **Kernel Version Compiled:** **Linux 7.1.8** (`vmlinuz-7.1.8-royal-linux`, 16 MB, compiled in **334s / 5m 34s**)
+- **Key Kernel Drivers Built-In (`=y`) for VMware + Future BLFS GUI:**
+  - LSI Logic Fusion MPT SPI SCSI (`CONFIG_FUSION=y`, `CONFIG_FUSION_SPI=y`, `CONFIG_SCSI_SPI_ATTRS=y`) & VMware PVSCSI (`CONFIG_VMWARE_PVSCSI=y`)
+  - SATA AHCI (`CONFIG_ATA=y`, `CONFIG_SATA_AHCI=y`) & NVMe (`CONFIG_BLK_DEV_NVME=y`)
+  - Networking: Intel E1000/E1000E (`CONFIG_E1000=y`) & VMXNET3 (`CONFIG_VMXNET3=y`) + `systemd-networkd` DHCP
+  - Graphics (BLFS GUI ready): VMware SVGA2 DRM (`CONFIG_DRM=y`, `CONFIG_DRM_VMWGFX=y`, `CONFIG_DRM_FBDEV_EMULATION=y`, `CONFIG_FRAMEBUFFER_CONSOLE=y`)
+  - Filesystems & Systemd: `CONFIG_EXT4_FS=y`, `CONFIG_DEVTMPFS=y`, `CONFIG_DEVTMPFS_MOUNT=y`, `CONFIG_CGROUPS=y`, `CONFIG_MEMCG=y`, `CONFIG_PSI=y`
+- **Bootloader:** **GRUB-2.14** installed to `/dev/sdb` MBR (`i386-pc`) with `root=PARTUUID=1e1be968-02`
+- **VMware Snapshot Taken:** `05-ready-to-boot`
+- **Standalone VM:** `C:\VMs\Royal-Linux\Royal-Linux.vmx` (cloned from `LFS-System.vmdk` so `LFS-Builder-Debian` stays intact for BLFS)
+- **First Standalone Boot Date:** 2026-12-02

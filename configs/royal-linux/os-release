@@ -1,0 +1,8 @@
+NAME="Royal Linux"
+VERSION="13.1-systemd"
+ID=royal-linux
+ID_LIKE=lfs
+PRETTY_NAME="Royal Linux 13.1-systemd (LFS)"
+VERSION_CODENAME="royal-linux"
+HOME_URL="https://github.com/royal5493/linux-from-scratch"
+RELEASE_TYPE="stable"

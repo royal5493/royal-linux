@@ -1,6 +1,6 @@
-# Linux From Scratch (LFS 13.1-systemd)
+# Royal Linux — Linux From Scratch (LFS 13.1-systemd)
 
-A hands-on, documented, and reproducible **Linux From Scratch (LFS 13.1-systemd)** build developed inside **VMware Workstation Pro** — designed to learn every layer of a Linux operating system from bare toolchain to bootable kernel.
+**Royal Linux** is a custom, from-source Linux operating system built end-to-end following **Linux From Scratch (LFS 13.1-systemd)** inside **VMware Workstation Pro** — from bare cross-toolchain (`Binutils-2.47`, `GCC-16.2.0`, `Glibc-2.44`) through all 80 final userspace packages (`Systemd-261.2`, `OpenSSL-4.0.1`, `Python-3.14.7`, `GRUB-2.14`) to a custom-configured **Linux Kernel 7.1.8** booting standalone.
 
 > **Official Reference Book:** [Linux From Scratch 13.1-systemd](https://www.linuxfromscratch.org/lfs/view/13.1-systemd/)
 
@@ -69,8 +69,8 @@ linux-from-scratch/
 - [x] **Phase 5 (Ch. 6):** Cross-compile 17 temporary tools (M4-1.4.21 through GCC-16.2.0 Pass 2 — 17m 13s, snapshot `02-after-ch5-ch6-temp-tools`)
 - [x] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh`, build 8 native temporary tools (8m 55s), retire `/tools`, snapshot `03-after-ch7-chroot-tools`
 - [x] **Phase 7 (Ch. 8):** Build all 80 final system packages (Parts 1–3: Glibc-2.44, GCC-16.2.0, OpenSSL-4.0.1, Python-3.14.7, GRUB-2.14, Systemd-261.2 — ~51m total, snapshot `04-after-ch8-final-system`)
-- [ ] **Phase 8 (Ch. 9):** Configure networking, `systemd`, `/etc/fstab`, and custom `/etc/os-release`
-- [ ] **Phase 9 (Ch. 10–11):** Compile the Linux kernel, install GRUB, and boot standalone in VMware!
+- [x] **Phase 8 (Ch. 9):** Configure `systemd-networkd` DHCP, hostname `royal-linux`, locale, console, and **Royal Linux** `/etc/os-release`
+- [x] **Phase 9 (Ch. 10–11):** Compile **Linux Kernel 7.1.8** (5m 34s), install **GRUB-2.14**, export real configs to `configs/royal-linux/`, and boot **Royal Linux** standalone in VMware!
 
 ---
 
