@@ -83,7 +83,7 @@ ver_check() {
   fi
 
   local ver
-  ver="$("${cmd}" --version 2>&1 | head -n1 | grep -oE '[0-9]+(\.[0-9]+)+' | head -n1 || true)"
+  ver="$("${cmd}" --version 2>&1 | head -n2 | grep -oE '[0-9]+(\.[0-9]+)+' | head -n1 || true)"
   if [[ -z "${ver}" ]]; then
     echo "[WARN]  ${name}: could not parse version string"
     return

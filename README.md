@@ -61,10 +61,10 @@ linux-from-scratch/
 
 ## Build Progress Checklist
 
-- [ ] **Phase 0:** Set up two-disk Debian VM in VMware Workstation Pro ([docs/01-vmware-setup.md](docs/01-vmware-setup.md))
-- [ ] **Phase 1 (Ch. 2):** Run `scripts/00-host-prep.sh` & verify all host toolchain versions pass
-- [ ] **Phase 2 (Ch. 2–3):** Partition `/dev/sdb`, mount `$LFS`, fetch & verify all source tarballs
-- [ ] **Phase 3 (Ch. 4):** Create `lfs` user and isolated build environment
+- [x] **Phase 0:** Set up two-disk Debian 13 VM in VMware Workstation Pro ([docs/01-vmware-setup.md](docs/01-vmware-setup.md))
+- [x] **Phase 1 (Ch. 2):** Run `scripts/00-host-prep.sh` & verify all host toolchain versions pass (GCC 14.2.0, Binutils 2.44, Kernel 6.12.118)
+- [x] **Phase 2 (Ch. 2–3):** Partition `/dev/sdb`, mount `$LFS`, fetch & verify all 94 source tarballs (MD5 OK)
+- [x] **Phase 3 (Ch. 4):** Create `lfs` user, isolated build environment (`LFS_TGT=x86_64-lfs-linux-gnu`), and VMware snapshot `01-clean-host-ready`
 - [ ] **Phase 4 (Ch. 5):** Build Cross-Toolchain (Binutils, GCC Pass 1, Linux API Headers, Glibc, Libstdc++)
 - [ ] **Phase 5 (Ch. 6):** Cross-compile temporary tools (M4, Ncurses, Bash, Coreutils, Make, GCC Pass 2, etc.)
 - [ ] **Phase 6 (Ch. 7):** Enter `chroot` via `scripts/04-enter-chroot.sh` & build additional temporary tools

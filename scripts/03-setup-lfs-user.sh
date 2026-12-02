@@ -36,8 +36,12 @@ fi
 if ! id -u lfs >/dev/null 2>&1; then
   useradd -s /bin/bash -g lfs -m -k /dev/null lfs
   echo "[OK]  Created user 'lfs'."
-  echo "[INFO] Setting password for 'lfs' user (you can choose something simple like 'lfs'):"
-  passwd lfs
+  if [[ -t 0 ]]; then
+    echo "[INFO] Setting password for 'lfs' user (you can choose something simple like 'lfs'):"
+    passwd lfs
+  else
+    echo "[INFO] Non-interactive session detected; skipping 'passwd lfs' (use 'sudo su - lfs' or set a password later)."
+  fi
 else
   echo "[OK]  User 'lfs' already exists."
 fi

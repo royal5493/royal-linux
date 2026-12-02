@@ -16,15 +16,19 @@ Use this lab notebook to record your progress, SBU timings, errors you debugged,
 
 ## Phase Log
 
-### Phase 0–1: VM Setup & Host System Prep (Chapters 2–3)
-- **Date:** YYYY-MM-DD
+### Phase 0–1: VM Setup & Host System Prep (Chapters 2–4)
+- **Date:** 2026-12-02
 - **VMware Snapshot Taken:** `01-clean-host-ready`
-- **Host Check Result:** *(paste summary of `00-host-prep.sh`)*
-- **Partition Layout:**
-  - `/dev/sdb1` — 2 GB swap
-  - `/dev/sdb2` — 48 GB ext4 (`/mnt/lfs`)
+- **Host Check Result:** All LFS 13.1 prerequisites passed (`Bash 5.2.37`, `Binutils 2.44`, `Bison 3.8.2`, `Coreutils 9.7`, `Gawk 5.2.1`, `GCC/G++ 14.2.0`, `Make 4.4.1`, `Python 3.13.5`, `Linux Kernel 6.12.118`, `/bin/sh -> /usr/bin/bash`, `g++` compile test OK)
+- **Partition Layout (`/dev/sdb` — 50 GB dedicated LFS disk):**
+  - `/dev/sdb1` — 2 GB swap (`UUID=c88b2a89-99b1-4ad9-b113-0680b310efdb`)
+  - `/dev/sdb2` — 48 GB ext4 `LFS_ROOT` (`UUID=80be5b48-ab1b-447a-9479-921b70b7de48`, mounted at `/mnt/lfs`)
+- **Sources:** All **94 / 94** LFS 13.1-systemd tarballs & patches downloaded (~628 MB) and verified against `md5sums`
 - **Notes / Issues Solved:**
-  - ...
+  - Switched Debian's default `/bin/sh -> dash` to `/bin/bash`.
+  - Official LFS 13.1-systemd manifests are hosted at `/lfs/view/13.1-systemd/`.
+  - `astron.com` timed out for `file-5.48.tar.gz`; fetched cleanly from official OSUOSL LFS mirror (`https://ftp.osuosl.org/pub/lfs/lfs-packages/13.1/`).
+  - Moved `/etc/bash.bashrc` to `/etc/bash.bashrc.NOUSE` to prevent host env leakage into the isolated `lfs` user.
 
 ---
 

@@ -20,7 +20,7 @@ fi
 
 LFS="${LFS:-/mnt/lfs}"
 LFS_VERSION="13.1-systemd"
-BASE_URL="https://www.linuxfromscratch.org/lfs/downloads/${LFS_VERSION}"
+BASE_URL="https://www.linuxfromscratch.org/lfs/view/${LFS_VERSION}"
 SRC_DIR="${LFS}/sources"
 
 if ! mountpoint -q "${LFS}"; then
